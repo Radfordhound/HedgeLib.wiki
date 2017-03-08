@@ -86,6 +86,7 @@ Each block has a simple one-line comment at it's beginning which simply states t
 
 They also *always* come into the following order (excluding blocks not present, of course):
 - Variables/Constants
+- Constructors
 - Unity Events
 - Methods
 - Other
