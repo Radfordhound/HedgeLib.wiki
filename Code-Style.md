@@ -114,7 +114,7 @@ public int CatLives = 9;
 
 Note how the data goes from greatest to least in terms of how many bytes each type typically takes up in memory.
 
-I'm *really* not picky when it comes to this one, since even I realize it's an odd preference of mine. **If unsure which type takes up more space in memory, just organize it in the way that looks best to you.* :P
+I'm *really* not picky when it comes to this one, since even I realize it's an odd preference of mine. **If unsure which type takes up more space in memory, just organize it in the way that looks best to you.** :P
 
 ###When to use "var"
 Honestly this one doesn't really matter much to me either, although I've generally decided it's best to use var as detailed.
@@ -164,3 +164,11 @@ If you want to remind yourself of something you still have to work on, or just m
 **Feel free to slap these guys anywhere**, I personally use them all the time.
 If the thing that has yet to be done is plainly-obvious, you don't even need to bother adding a description to your TODO comment, just write "//TODO" in the spot that has work left to be done.
 
+###"Commenting-Out" Code
+This is a common practice among-st programmers. Basically if you have some code you decide you don't want anymore, but might need again in the future, we just slap two slashes at the front of the line and make it a comment! It's such a common practice that Visual Studio even has a keyboard shortcut to make this easier (ctrl + k followed by ctrl + c)!
+
+Personally, while I can't say that it's *good* practice, and it can definitely make a lovely looking code file an absolute mess if done excessively, I'd be lying if I said I didn't do this all the time, haha.
+
+So the basic rule of thumb I use when it comes to commenting-out code is this:
+- Only comment-out code if you're almost positive you'll need it again sometime in the future! If you don't think you'll need it again, just delete it instead.
+- Whenever you see commented-out code, make it a priority of yours to either un-comment the code and use it again, or delete it. Try not to leave blobs of commented-out code hanging around for a while!
