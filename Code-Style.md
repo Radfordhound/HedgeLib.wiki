@@ -89,6 +89,7 @@ They also *always* come into the following order (excluding blocks not present, 
 - Constructors
 - Unity Events
 - Methods
+- GUI Events
 - Other
 
 I'm rather picky about this one as well, haha, but if you find it difficult to follow this convention for whatever reason, don't worry too much about it - it's not too hard for someone else to tidy it up just by re-arranging code and plopping down some comments.
