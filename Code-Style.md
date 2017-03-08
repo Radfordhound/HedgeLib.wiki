@@ -7,6 +7,19 @@ It's important to note that, again, code committed to this repository doesn't *h
 
 With that said and without further ado, here's my personal coding style I'm using for HedgeLib.
 
+##Overview
+- [Code Outline](#Code-Outline)
+- [Most Important Conventions to Follow](#Most-Important-Conventions-to-Follow)
+- [Code "Blocks"](#Code-Blocks)
+- [Naming Conventions](#Naming-Conventions)
+- [Access Modifiers](#Access-Modifiers)
+- [Variable/Constant Declaration](#Variable-Constant-Declaration)
+	- [When to use "var"](#When-to-use-var)
+- [Comments](#Comments)
+	- [Documentation Comments](#Documentation-Comments)
+	- [TODO Comments](#TODO-Comments)
+	- ["Commenting-Out" Code](#Commenting-Out-Code)
+
 #Code Outline
 Here's an example of what a HedgeLib class looks like:
 
