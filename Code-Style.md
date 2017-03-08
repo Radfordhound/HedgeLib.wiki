@@ -20,9 +20,9 @@ namespace HedgeLib
         //Variables/Constants
         public Vector3 Position = new Vector3(1, 2, 3);
         public int AwesomeInt = 7;
-        private string whatever = "idc man this is an example";
 
         public const string Extension = ".awesome";
+        private string whatever = "idc man this is an example";
 
         //Unity Events
         private void Start()
