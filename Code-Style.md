@@ -7,7 +7,7 @@ It's important to note that, again, code committed to this repository doesn't *h
 
 With that said and without further ado, here's my personal coding style I'm using for HedgeLib.
 
-##Overview
+## Overview
 - [Code Outline](#code-outline)
 - [Most Important Conventions to Follow](#most-important-conventions-to-follow)
 - [Code "Blocks"](#code-blocks)
@@ -20,7 +20,7 @@ With that said and without further ado, here's my personal coding style I'm usin
 	- [TODO Comments](#todo-comments)
 	- ["Commenting-Out" Code](#commenting-out-code)
 
-#Code Outline
+# Code Outline
 Here's an example of what a HedgeLib class looks like:
 
 ```csharp
@@ -66,7 +66,7 @@ namespace HedgeLib
 
 The following sections come in order of importance and elaborate more on the individual styles used by the above example and through-out HedgeLib.
 
-##Most Important Conventions to Follow
+## Most Important Conventions to Follow
 This is the stuff I really care about, so I figure I should get it out of the way right off the bat.
 Note that the above example does not contain the following:
 
@@ -79,7 +79,7 @@ But I've come a long way since those days (read [this atrocity](https://github.c
 
 **PLEASE make sure any code committed to HedgeLib follows the above rules**! These are the only ones I'm really picky about. Thanks!
 
-##Code "Blocks"
+## Code "Blocks"
 Basically, as you may have noticed from the example above, I like to write classes by separating different types of code into different "blocks."
 
 Each block has a simple one-line comment at it's beginning which simply states the type of code it contains (E.G. "Methods"), provided solely to make the code easier to read and make each block more easily-distinguishable. 
@@ -94,7 +94,7 @@ They also *always* come into the following order (excluding blocks not present, 
 
 I'm rather picky about this one as well, haha, but if you find it difficult to follow this convention for whatever reason, don't worry too much about it - it's not too hard for someone else to tidy it up just by re-arranging code and plopping down some comments.
 
-##Naming Conventions
+## Naming Conventions
 Ah yes, the famous "CamelCase" vs. "camelCase" argument that's plagued programming message boards for years.
 
 Let's just get right to it:
@@ -102,8 +102,8 @@ Let's just get right to it:
 - For publicly-accessible data, use "CamelCase."
 - For private/local data, use "camelCase".
 
-##Access Modifiers
-This one's fairly simple, basically all data (variables/constants, methods, classes, etc.) that uses access modifiers must be declared/defined in the order of their accessibility, from greatest to least.
+## Access Modifiers
+This one's fairly simple. Basically all data (variables/constants, methods, classes, etc.) that uses access modifiers must be declared/defined in the order of their accessibility, from greatest to least.
 
 For example:
 ```csharp
@@ -115,13 +115,13 @@ private int anotherInteger = 5;
 
 Note how the data goes from greatest to least in terms of accessibility (E.G. public static, public, then private).
 
-##Variable/Constant Declaration
+## Variable/Constant Declaration
 I know this is probably a really weird preference of mine but uh...
 basically for whatever reason I've decided it's best to declare my variables in order of which type takes up the most space in memory to which type takes up the least space in memory.
 
 For example:
 ```csharp
-public Vector3 Position = new Vector3(1,2,3);
+public Vector3 Position = new Vector3(1, 2, 3);
 public string Text = "text";
 public float Money = 99.5f;
 public int CatLives = 9;
@@ -131,21 +131,18 @@ Note how the data goes from greatest to least in terms of how many bytes each ty
 
 I'm *really* not picky when it comes to this one, since even I realize it's an odd preference of mine. **If unsure which type takes up more space in memory, just organize it in the way that looks best to you.** :P
 
-###When to use "var"
+### When to use "var"
 Honestly this one doesn't really matter much to me either, although I've generally decided it's best to use var as detailed.
 
-**Use** var if:
-- The type of data is apparent from the right-hand side of the assignment.
-- The type of data is long to write out (E.G. Vector3).
-- Misunderstanding of which type is being used isn't a huge deal (E.G. assigning '8' to an unsigned integer assuming it's signed).
+Use var if the type of data is not a primitive system type (byte, int, uint, float, string, etc.). Arrays, lists, etc. of said types don't fall under this category - use var for those!
 
 For example:
 ```csharp
-var data = reader.ReadUInt32();
+uint data = reader.ReadUInt32();
 var vect = new Vector3(1, 2, 3);
 var offsets = new List<uint>();
 
-foreach (var offset in offsets)
+foreach (uint offset in offsets)
 {
     //TODO: Put some cool code here.
 }
@@ -153,19 +150,19 @@ foreach (var offset in offsets)
 
 In other cases, try to avoid the use of "var" as it may cause confusion, etc.
 
-##Comments
+## Comments
 Comments have a wide-variety of uses, each of which I have my own opinions on.
 
-###Documentation Comments
+### Documentation Comments
 Personally, I believe good code speaks for itself. By that what I mean is, quite simply, if you wrote your code well, there's no need to write a comment explaining what it does - it's purpose is instead apparent simply by glancing at it.
 
 I used to be all for documentation comments - but over time you find they just add a ton of unnecessary stress (and code lines), particularly when you want to re-factor something and end up having to re-write all the documentation for a class.
 
 Because of this, **I try to avoid comments detailing how my code functions** whenever possible. Instead of primarily using comments to describe *how* something works, I instead primarily use comments to describe *why* something is done in a certain way.
 
-That said, there are definitely cases where something complex is being done and the code's function simply cannot be made more apparent without some text explaining what the heck it's doing. So, **in these cases, using a comment to describe how something works is fine**.
+That said, there are definitely cases where something complex is being done and the code's function simply cannot be made more apparent without some text explaining what the heck it's doing. So, **in these cases, using a comment to describe how something works is fine.**
 
-###TODO Comments
+### TODO Comments
 A "TODO Comment" is basically a comment like this:
 ```csharp
 public void SomeMethod()
@@ -179,7 +176,7 @@ If you want to remind yourself of something you still have to work on, or just m
 **Feel free to slap these guys anywhere**, I personally use them all the time.
 If the thing that has yet to be done is plainly-obvious, you don't even need to bother adding a description to your TODO comment, just write "//TODO" in the spot that has work left to be done.
 
-###"Commenting-Out" Code
+### "Commenting-Out" Code
 This is a common practice among-st programmers. Basically if you have some code you decide you don't want anymore, but might need again in the future, we just slap two slashes at the front of the line and make it a comment! It's such a common practice that Visual Studio even has a keyboard shortcut to make this easier (ctrl + k followed by ctrl + c)!
 
 Personally, while I can't say that it's *good* practice, and it can definitely make a lovely looking code file an absolute mess if done excessively, I'd be lying if I said I didn't do this all the time, haha.
