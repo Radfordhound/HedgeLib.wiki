@@ -3,7 +3,13 @@
 To keep things simple and easy to understand, we prefer that all file format specifications submitted to the HedgeLib Wiki follow the following style guidelines.
 
 ## Overview
-*TODO: Add an overview*
+- [A Basic Example](#a-basic-example)
+- [Structures](#structures)
+- [Other Style Guidelines](#other-style-guidelines)
+	- [Defining Rules/The Specification's Author(s)](#defining-rulesthe-specifications-authors)
+	- [Strings](#strings)
+	- [Constant Data](#constant-data)
+	- [Conditional Data](#conditional-data)
 
 # A Basic Example
 Here's a simple example of a file, followed by a specification of the format that file uses.
