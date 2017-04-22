@@ -5,4 +5,4 @@ For a guide on how to write these specifications, see [File Format Specification
 
 ## Pages in this category
  - [Common](Common)
-	- [SOBJ Format](SOBJ Format)
+	- [SOBJ Format](SOBJ-Format)
