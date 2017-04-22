@@ -1,0 +1,1 @@
+Another test of GitHub Wiki subcategories.
