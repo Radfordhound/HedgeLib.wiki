@@ -165,4 +165,4 @@ struct Bone
 
 You can also include else statements, if-else statements, etc. if you feel it's needed to explain an optional piece of data in the file.
 
-# TODO: Link to a full-fledged specification as a more complex example.
+**TODO: Link to a full-fledged specification as a more complex example.**
