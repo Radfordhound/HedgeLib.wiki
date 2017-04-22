@@ -1,4 +1,4 @@
-[Home](Home) » [Project Styles](Project-Styles) » [Code Style](Code-Style)
+[Home](Home) » [Project Styles](Project-Styles) » [**Code Style**](Code-Style)
 
 We're not very picky here when it comes to *how* you write your code - all contributions are welcome!
 That said, with any project (especially public/open-sourced ones), it's good to establish some rules so that things don't get out of hand.
