@@ -1,1 +1,0 @@
-The index of the Colors/LW "sub-category."
