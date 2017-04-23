@@ -34,7 +34,8 @@ class HEADER
 	
 	// Whether or not the Colors BINA "Footer Magic" is present.
 	// Appears to be a boolean padded out to be 2 bytes for some reason.
-	ushort isFooterMagicPresent; 
+	ushort isFooterMagicPresent;
+	char[4] headerMagic = "\0\01B"; // The "1B" at the end could possibly be the version number and big/little endian flag?
 	char[4] BINASignature = "BINA";
 	uint unknown2 = 0; // Appears to just be padding.
 }
