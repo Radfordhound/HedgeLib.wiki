@@ -1,0 +1,1 @@
+Unless otherwise specified, all content contained within the HedgeLib wiki falls under [the MIT License](https://github.com/Radfordhound/HedgeLib/blob/master/License.txt), just like HedgeLib itself.
