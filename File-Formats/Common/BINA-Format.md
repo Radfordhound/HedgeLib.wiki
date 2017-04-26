@@ -122,4 +122,15 @@ Now we just have to bit-shift two to the left like we did before (so it becomes 
 
 Done! This next offset is at 0x54. Just keep doing that until the end of the file (or until you read 0 as described above), and you're good!
 
-**TODO: Add information for BINA footers.**
+## The BINA Footer
+Hardly anything is known about the BINA Footer, though it seems to only be present
+in select files from Sonic Colors (such as it's set data), and seems to always go as such:
+
+```csharp
+class FOOTER
+{
+	uint unknown1 = 0x10;
+	uint unknown2 = 0; // Probably just padding.
+	char[4] footerMagic = "bvh\0";
+}
+```
