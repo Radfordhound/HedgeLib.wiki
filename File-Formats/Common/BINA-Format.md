@@ -120,6 +120,6 @@ The next value in the above example is 0x42 ("B" in ASCII). In binary, this is 0
 So, we get the first two bits (01), which tell us we need to read the next 6 bits (000010, or "2").
 Now we just have to bit-shift two to the left like we did before (so it becomes 001000, or "8") and add it to the current position (we were at 0x4C after reading the last offset - so just add 8 to that).
 
-Done! Our new offset is at 0x54. Just keep doing that until the end of the file (or until you read 0 as described above) and you're good!
+Done! This next offset is at 0x54. Just keep doing that until the end of the file (or until you read 0 as described above), and you're good!
 
 **TODO: Add information for BINA footers.**
