@@ -84,4 +84,42 @@ it is divisible by 0x4, making the table end at 0x3DC.
 
 ![BINA String Table Example](images/bina-string-table-example.png)
 
-**TODO: Add information for BINA offset tables and footers.**
+## BINA Offset Tables
+BINA Offset Tables are, by far, the most complicated part of the BINA Format.
+In concept, these are simple. Literally just a table (or array) of offsets that point to all the other offsets in the file, similar to the offset tables in Unleashed/Generations Formats.
+However, in execution, they're a bit trickier than that.
+
+Essentially, to avoid taking up a large amount of space at the end of each file, the offsets
+are stored using a clever trick involving bit-shifting. Brace yourselves, here we go.
+
+![BINA Offset Table Example](images/bina-offset-table-example.png)
+
+This is an example of a BINA offset table.
+Essentially, it is an array of 2 bits which define the "type" of offset, followed by a set number of bits (depending on the type) which is the actual offset's data.
+This pattern is simply repeated all the way until the end of the file, so once you get it down, understanding these is actually fairly simple.
+
+In the above example, you can see that the first value is 0x43 ("C" in ASCII). This, in binary, is 0100 0011.
+The first two bits from that (01) represent how many bits are going to come next as part of the value.
+
+These two bits can be:
+- 00 (You've reached the end of the offset table, stop reading)
+- 01 (The next 6 bits in the file are the value)
+- 10 (The next 14 bits in the file are the value)
+- 11 (The next 30 bits in the file are the value)
+
+In this case, the first two bits are "01", so the next 6 bits (000011, or "3") are the value of the offset.
+The only other thing to it is that **these offsets must be bit-shifted two to the left,** meaning in this example, 000011 (or "3") would become 001100 (or "12").
+
+So how are we using this data? Well we're basically starting from the end of the header (0x20 for Colors files, 0x40 for LW files) and just adding from there.
+So our first offset is at 0x4C, since we started at 0x40, got this value of 12 (0xC in hex) and added that.
+See? It's just like the SU/Gens offset tables, except much smaller!
+
+Alright then, cool! Now we just have to keep doing that. :smiley:
+
+The next value in the above example is 0x42 ("B" in ASCII). In binary, this is 0100 0010.
+So, we get the first two bits (01), which tell us we need to read the next 6 bits (000010, or "2").
+Now we just have to bit-shift two to the left like we did before (so it becomes 001000, or "8") and add it to the current position (we were at 0x4C after reading the last offset - so just add 8 to that).
+
+Done! Our new offset is at 0x54. Just keep doing that until the end of the file (or until you read 0 as described above) and you're good!
+
+**TODO: Add information for BINA footers.**
