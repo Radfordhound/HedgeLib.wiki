@@ -32,20 +32,14 @@ namespace HedgeLib
 {
     public class MyAwesomeClass
     {
-        //Variables/Constants
+        // Variables/Constants
         public Vector3 Position = new Vector3(1, 2, 3);
         public int AwesomeInt = 7;
 
         public const string Extension = ".awesome";
         private string whatever = "idc man this is an example";
 
-        //Unity Events
-        private void Start()
-        {
-            //TODO: Put something cool here idek.
-        }
-
-        //Methods
+        // Methods
         public static int AddSomeStuff(int a, int b)
         {
             return a + b;
@@ -56,10 +50,16 @@ namespace HedgeLib
             Console.WriteLine("Man this does so much.");
         }
 
-        //Other
+        // GUI Events
+        private void ImportantButton_Click()
+        {
+            // TODO: Put something cool here idek.
+        }
+
+        // Other
         private class SubClassThingy
         {
-            //Variables/Constants
+            // Variables/Constants
             public uint ImportantUInt = 9;
         }
     }
@@ -89,7 +89,6 @@ Each block has a simple one-line comment at it's beginning which simply states t
 They also *always* come into the following order (excluding blocks not present, of course):
 - Variables/Constants
 - Constructors
-- Unity Events
 - Methods
 - GUI Events
 - Other
@@ -146,7 +145,7 @@ var offsets = new List<uint>();
 
 foreach (uint offset in offsets)
 {
-    //TODO: Put some cool code here.
+    // TODO: Put some cool code here.
 }
 ```
 
@@ -169,14 +168,14 @@ A "TODO Comment" is basically a comment like this:
 ```csharp
 public void SomeMethod()
 {
-    //TODO: Finish this method.
+    // TODO: Finish this method.
 }
 ```
 
 If you want to remind yourself of something you still have to work on, or just make it apparent that what you're working on isn't yet complete for when others look at your code, these can be incredibly useful - it's to the point where [Visual Studio actually features a "Task List" option](https://msdn.microsoft.com/en-us/library/txtwdysk.aspx) that actually lists all TODO comments it finds in your code!
 
 **Feel free to slap these guys anywhere**, I personally use them all the time.
-If the thing that has yet to be done is plainly-obvious, you don't even need to bother adding a description to your TODO comment, just write "//TODO" in the spot that has work left to be done.
+If the thing that has yet to be done is plainly-obvious, you don't even need to bother adding a description to your TODO comment, just write "// TODO" in the spot that has work left to be done.
 
 ### "Commenting-Out" Code
 This is a common practice among-st programmers. Basically if you have some code you decide you don't want anymore, but might need again in the future, we just slap two slashes at the front of the line and make it a comment! It's such a common practice that Visual Studio even has a keyboard shortcut to make this easier (ctrl + k followed by ctrl + c)!
